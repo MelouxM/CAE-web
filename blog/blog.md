@@ -38,7 +38,7 @@ The pairs themselves are varied, as can be seen from the table below.
 | [Heat equation](https://en.wikipedia.org/wiki/Heat_equation) 2D        | Phonon/lattice simulation   | 2D heat equation               | Continuous → continuous | Spatial / smoothing  |
 | [Ising model](https://en.wikipedia.org/wiki/Ising_model)             | [Molecular dynamics](https://en.wikipedia.org/wiki/Molecular_dynamics)/Monte Carlo simulator    | Nearest-neighbor Ising model   | Continuous → continuous | Global / observables |
 | Tracr [transformer](https://en.wikipedia.org/wiki/Transformer_%28deep_learning_architecture%29)       | Compiled transformer states | Symbolic sort-rank program     | Discrete → Discrete | Local / decoding     |
-| [Gene regulatory network](https://en.wikipedia.org/wiki/Gene_regulatory_network) | Multi-valued GRN            | Binary [Wg](https://en.wikipedia.org/wiki/Wnt_signaling_pathway)-[Fz](https://en.wikipedia.org/wiki/Frizzled) rule              | Discrete → Discrete | Local / threshold    |
+| [Gene regulatory network](https://en.wikipedia.org/wiki/Gene_regulatory_network) | Multi-valued GRN            | Wg/Hh/En maintenance loop                                                                                                       | Discrete → Discrete | Local / threshold    |
 | Logic circuit           | Wire-level [Boolean circuit](https://en.wikipedia.org/wiki/Boolean_circuit)  | Multi-bit [gate circuit](https://en.wikipedia.org/wiki/Logic_gate)         | Discrete → Discrete | Local / functional   |
 | Transistor circuit      | [SPICE](https://en.wikipedia.org/wiki/SPICE)/[MOSFET](https://en.wikipedia.org/wiki/MOSFET) voltages       | Boolean gate network         | Continuous → Discrete | Local / threshold    |
 | [MOS 6502 CPU](https://en.wikipedia.org/wiki/MOS_Technology_6502)            | Transistor/segment state **or** logic-gate state | Logic-gate state **or** [ISA](https://en.wikipedia.org/wiki/Instruction_set_architecture) registers and flags | Discrete → Discrete | Local / functional   |
@@ -66,8 +66,8 @@ Finally, the **causal and interventional metrics** are the most demanding of the
 Running all four families across the benchmark settles the matter:
 
 <figure style="text-align: center;">
-    <img src="assets/metric_eval.png" alt="[TODO] Precision, recall, and F1 of every metric across the benchmark." style="width: 100%;">
-    <figcaption>We apply all metrics to all (system, explanation) pairs of the benchmark, and report the F1-score each metric obtains when attempting to discriminate between correct and incorrect pairs, as well as the number of pairs to which it applies. The observational, functional, and information-theoretic metrics are either poorly calibrated, narrowly applicable, or both. Only metrics from the causal-abstraction family combine high accuracy with broad coverage.</figcaption>
+    <img src="assets/auroc_eval.png" alt="Precision, recall, and AUROC of every metric across the benchmark." style="width: 100%;">
+    <figcaption>We apply all metrics to all (system, explanation) pairs of the benchmark, and report the precision, recall and AUROC each metric obtains when attempting to discriminate between correct and incorrect pairs, as well as the fraction of pairs to which it applies. The observational, functional, and information-theoretic metrics are either poorly calibrated, narrowly applicable, or both. Only metrics from the causal-abstraction family combine high accuracy with broad coverage.</figcaption>
 </figure>
 
 The observational, functional, and information-theoretic metrics turn out to be diagnostics rather than criteria of validity. They suffer from false positives, letting wrong explanations through often enough that none can be trusted to stand alone for all systems. Many of them, besides, apply only to a narrow band of systems, the temporal measures needing dynamics, others needing finite discrete labels, and so on down the line. Only the causal-abstraction metrics combine accuracy on both halves of the test with the reach to cover everything.
@@ -134,7 +134,7 @@ Our first experiment revealed which metrics are reliable on real-world systems. 
 
 Each of these was designed to slip past output-matching. As such, the observational, functional, and information-theoretic metrics fail across the board, since by construction the broken version is indistinguishable from the sound one until an intervention lands in exactly the right place.
 
-The causal family works better. However, this is where the question of operationalization begins to weigh heavily. IIA catches only the fourth and fifth traps and misses the wrong intermediate and the reversed direction that other causal metrics catch without difficulty. The non-faithful variants of CAE, for their part, detect the first two traps, which are exactly the cases that hinge on testing the variables an explanation claims to ignore. Only the full CAE, with faithfulness testing in place, detects all six traps.
+The causal family works better. However, this is where the question of operationalization begins to weigh heavily. IIA catches only the fourth trap and misses the wrong intermediate, the unreachable states and the reversed direction that other causal metrics catch without difficulty. The non-faithful variants of CAE, for their part, miss the first two traps, which are exactly the cases that hinge on testing the variables an explanation claims to ignore. Only the full CAE, with faithfulness testing in place, detects all six traps.
 
 ---
 
@@ -149,7 +149,7 @@ The answer turns out to be reassuring. On nearly every system in the benchmark, 
     <figcaption>The number of interventions needed to catch an invalid explanation tracks how rare the error is. A mistake that surfaces on only a fraction p of inputs costs roughly 1/p interventions to detect, regardless of network depth or width.</figcaption>
 </figure>
 
-What governs the budget is not the internal complexity of the system but the rarity of the explanation's error. An account that diverges from the truth on only 5% of inputs will be detected after roughly 20 interventions.
+What governs the budget is not the internal complexity of the system but the rarity of the explanation's error. An account that diverges from the truth on only 5% of inputs will be detected after roughly 20 interventions on average.
 
 ---
 
