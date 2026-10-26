@@ -169,13 +169,24 @@ The larger point, even so, is one we find hopeful. Fully observable and perfectl
 
 ---
 
+### Publications
+
+- **NeurIPS 2026** (poster): [OpenReview](https://openreview.net/forum?id=q05m7XZ9Y9)
+- **ICML 2026 Mechanistic Interpretability Workshop** (spotlight, earlier version): [OpenReview](https://openreview.net/forum?id=hpyVULfQjb)
+- **Preprint**: [arXiv:2607.00267](https://arxiv.org/abs/2607.00267)
+
 ### Citation
 
 ```bibtex
-@article{meloux2025cae,
-  author  = {Maxime Méloux and Tiago Pimentel and François Portet and Maxime Peyrard},
-  title   = {Validating Causal Abstraction Metrics on Simulated Complex Systems},
-  year    = {2025},
+@inproceedings{meloux2026validating,
+  title     = {Validating Causal Abstraction Metrics on Simulated Complex Systems},
+  author    = {M{\'e}loux, Maxime and Pimentel, Tiago and Portet, Fran{\c{c}}ois and Peyrard, Maxime},
+  booktitle = {Advances in Neural Information Processing Systems},
+  year      = {2026},
+  url       = {https://openreview.net/forum?id=q05m7XZ9Y9},
+  eprint    = {2607.00267},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG}
 }
 ```
 
