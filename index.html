@@ -8,52 +8,51 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+    <div id="progress" aria-hidden="true"></div>
     <header>
         <div class="container">
+            <p class="pill">NeurIPS 2026 · Poster</p>
             <h1>Validating Causal Abstraction Metrics on Simulated Complex Systems</h1>
             <p class="subtitle">
                  Maxime Méloux<sup>1</sup>, Tiago Pimentel<sup>2</sup>, François Portet<sup>1</sup>, Maxime Peyrard<sup>1</sup>
                  <br/>
             </p>
-            <span style="font-size: 0.8em;">
+            <div class="affiliations">
                 <sup>1</sup> Université Grenoble Alpes, CNRS, Grenoble INP, LIG, 38000 Grenoble, France<br/>
                 <sup>2</sup> ETH Zürich
-            </span>
-            <div class="row justify-content-center text-center">
-                <p>
-                    <a href="https://openreview.net/forum?id=q05m7XZ9Y9" class="d-inline-block p-3 align-top" target="_blank">
-                        <img height="100" src="assets/article-thumb.png" style="border:1px solid;" alt="NeurIPS 2026 paper thumbnail"><br>
-                        NeurIPS 2026<br>(Poster)
-                    </a>
-                    <!--
-                    <a href="https://openreview.net/forum?id=hpyVULfQjb" class="d-inline-block p-3 align-top" target="_blank">
-                        <img height="100" src="assets/article-thumb.png" style="border:1px solid;" alt="ICML 2026 workshop paper thumbnail"><br>
-                        ICML 2026 MI Workshop<br>(Spotlight)
-                    </a>
-                    -->
-                    <a href="https://arxiv.org/abs/2607.00267" class="d-inline-block p-3 align-top" target="_blank">
-                        <img height="100" src="assets/arxiv-thumb.jpg" style="border:1px solid;" alt="ArXiv Preprint thumbnail"><br>
-                        ArXiv<br>Pre-print
-                    </a>
-                    <a href="https://github.com/MelouxM/CAE" class="d-inline-block p-3 align-top" target="_blank">
-                        <img height="100" src="assets/github-thumb.png" style="border:1px solid;" alt="GitHub Repo thumbnail"><br>
-                        GitHub<br>Repo
-                    </a>
-                    <a href="https://colab.research.google.com/github/melouxm/CAE/blob/main/tutorial.ipynb" class="d-inline-block p-3 align-bottom" target="_blank">
-                        <img height="78" src="assets/colab-thumb.png" style="border:1px solid;" alt="Demo Notebook thumbnail"><br>
-                        Demo Notebook
-                    </a>
-                    <a href="https://pypi.org/project/causal-abstraction-eval/" class="d-inline-block p-3 align-top" target="_blank">
-                        <img height="100" src="assets/pypi-thumb.png" style="border:1px solid;" alt="PyPI Package thumbnail"><br>
-                        PyPI<br>Package
-                    </a>
-                </p>
             </div>
-
-
+            <div class="row">
+                <a href="https://openreview.net/forum?id=q05m7XZ9Y9" target="_blank">
+                    <img src="assets/article-thumb.png" alt="NeurIPS 2026 paper thumbnail">
+                    NeurIPS 2026<br>(Poster)
+                </a>
+                <!--
+                <a href="https://openreview.net/forum?id=hpyVULfQjb" target="_blank">
+                    <img src="assets/article-thumb.png" alt="ICML 2026 workshop paper thumbnail">
+                    ICML 2026 MI Workshop<br>(Spotlight)
+                </a>
+                -->
+                <a href="https://arxiv.org/abs/2607.00267" target="_blank">
+                    <img src="assets/arxiv-thumb.jpg" alt="ArXiv Preprint thumbnail">
+                    ArXiv<br>Pre-print
+                </a>
+                <a href="https://github.com/MelouxM/CAE" target="_blank">
+                    <img src="assets/github-thumb.png" alt="GitHub Repo thumbnail">
+                    GitHub<br>Repo
+                </a>
+                <a href="https://colab.research.google.com/github/melouxm/CAE/blob/main/tutorial.ipynb" target="_blank">
+                    <img src="assets/colab-thumb.png" alt="Demo Notebook thumbnail">
+                    Demo Notebook
+                </a>
+                <a href="https://pypi.org/project/causal-abstraction-eval/" target="_blank">
+                    <img src="assets/pypi-thumb.png" alt="PyPI Package thumbnail">
+                    PyPI<br>Package
+                </a>
+            </div>
         </div>
     </header>
     <main>
+        <nav id="toc" aria-label="Table of contents"></nav>
         <div class="container">
             <section id="blog-content">
                 <!-- Blog content dynamically loaded from blog.md -->
@@ -66,15 +65,7 @@
         </div>
     </footer>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/showdown/2.1.0/showdown.min.js"></script>
-    <script>
-        // Load and convert blog markdown
-        fetch("blog/blog.md")
-            .then(response => response.text())
-            .then(markdown => {
-                const converter = new showdown.Converter({ tables: true });
-                document.getElementById("blog-content").innerHTML = converter.makeHtml(markdown);
-            });
-    </script>
+    <script src="js/page.js"></script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-HHFVE1YSLM"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
